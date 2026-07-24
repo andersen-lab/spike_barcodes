@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific: raw upstream reference data mirrored from andersen-lab/Freyja.
+# run_pipeline.sh re-downloads these fresh, so there's no reason to vendor them
+# here -- keeps the repo focused on this project's own derived outputs.
+usher_barcodes.feather
+NC_045512_Hu-1.fasta
+NC_045512_Hu-1.gff
+lineages.yml
+
+# scratch backups
+*.bak
