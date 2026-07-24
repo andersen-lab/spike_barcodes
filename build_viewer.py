@@ -314,8 +314,8 @@ footer a { color: var(--text-secondary); }
     </div>
     <div class="group">
       <label>Observed</label>
-      <button class="presetbtn active" id="presetAll">All time</button>
-      <button class="presetbtn" id="preset12mo">Last 12 months</button>
+      <button class="presetbtn" id="presetAll">All time</button>
+      <button class="presetbtn active" id="preset12mo">Last 12 months</button>
       <input type="date" id="filterStart">
       <span style="color:var(--text-muted)">–</span>
       <input type="date" id="filterEnd">
@@ -365,8 +365,8 @@ const state = {
   hoverCol: -1,
   selRow: -1,
   selCol: -1,
-  filterStart: '',
-  filterEnd: '',
+  filterStart: isoDaysAgo(365),
+  filterEnd: isoDaysAgo(0),
   rowOrder: 'count', // 'count' (ascending mutation count) or 'cluster' (Jaccard/avg-linkage leaf order)
 };
 
@@ -884,7 +884,11 @@ document.getElementById('tabNt').addEventListener('click', () => switchTab('nt')
 document.getElementById('tabAa').addEventListener('click', () => switchTab('aa'));
 
 resizeCanvasToViewport();
-switchTab('nt');
+// defaults: amino acid view, last 12 months (state.filterStart/filterEnd are
+// already prefilled above) -- just sync the date inputs to match.
+document.getElementById('filterStart').value = state.filterStart;
+document.getElementById('filterEnd').value = state.filterEnd;
+switchTab('aa');
 window.addEventListener('resize', () => { resizeCanvasToViewport(); requestDraw(); });
 </script>
 </body>
